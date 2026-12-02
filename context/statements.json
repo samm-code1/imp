@@ -1,0 +1,3152 @@
+{
+ "version": 1,
+ "files": [
+  {
+   "path": "context/Onlend_Context_File_final.md",
+   "statements": [
+    {
+     "id": "S1",
+     "lines": [
+      33,
+      36
+     ],
+     "quote": "- **One pool interface, three pool kinds.** `BorrowablePool` (supply and borrow), `CollateralisablePool` (protected\ncollateral only) and `CollateralisableBorrowablePool` (supply, borrow, and collateral that is itself lent out) all\nexpose the full `IPool` ABI. A pool reverts `FunctionNotAvailable` on an operation it does not support and reports\nzero for the total behind it.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S2",
+     "lines": [
+      45,
+      48
+     ],
+     "quote": "- **Swappable risk modules.** The loan evaluator and liquidation engine can be replaced on a live `LendingCore` by\ntheir updater roles. `TargetHealthLiquidationEngine` lets the liquidator choose which borrows to repay and which\ncollaterals to seize. It validates that request against an entitlement rule, a target health, a close-out threshold\nand a dust rule, but never sizes the liquidation itself.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S3",
+     "lines": [
+      49,
+      50
+     ],
+     "quote": "- **Optional bad debt socialisation.** A `LendingCore`-wide flag decides whether debt left on a loan with no collateral\nis written off immediately or stays in the pool until someone repays it.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S4",
+     "lines": [
+      57,
+      58
+     ],
+     "quote": "- **Delegated actions.** `LendingCore` lets an account authorise another to withdraw collateral and borrow on its\nbehalf, either directly or by EIP-712 signature (`Authorisable`).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S5",
+     "lines": [
+      74,
+      76
+     ],
+     "quote": "- **Operator**: deploys and configures a lending app. They list pools, choose its modules and parameters, and hold its\nroles. Anyone can become an operator, since the factories are permissionless, but operators are treated as trusted\n(see Section 4). Goal: earn the operator's share of retained interest.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S6",
+     "lines": [
+      116,
+      118
+     ],
+     "quote": "**Scope.** Every `.sol` file under `src/` except `src/oracle/**` (`NodeOracle`, `NodeManager` and its nodes),\n`src/factories/**`, every `interfaces/` directory and `src/lib/ExpLib.sol`. The out-of-scope contracts appear in the\nflows below only where in-scope code calls them. Treat them as working as documented.",
+     "dimensions": {
+      "scope": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S7",
+     "lines": [
+      126,
+      132
+     ],
+     "quote": "`LendingCore` is the entry point for every loan action in a lending app. It keeps the app's pool listing, builds each\naccount's loan from that listing, routes collateral, borrow, repay and liquidation calls to the pools, and enforces\nloan health through the configured `ILoanEvaluator`. Liquidation sizing is delegated to the configured\n`ILiquidationEngine`. `LendingCore` holds no funds and no positions: pools pull and pay assets directly with the user,\nand only accept collateral, borrow, repay, seize and write-off calls from the single `LendingCore` they were\ninitialised with (`BasePool.onlyLendingCore`). ERC-4626 supply, share transfers, flash loans, fee claims and syncs are\ncalled on the pool directly and never pass through `LendingCore`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S8",
+     "lines": [
+      180,
+      184
+     ],
+     "quote": "- **Signed authorisations.** `setAuthorisationWithSig` checks the deadline, consumes the authoriser's sequential\nnonce and recovers the signer with ECDSA (EIP-1271 is not supported, so contract wallets call `setAuthorisation`\ndirectly). It does not revert when the value is already set, so that the nonce is still consumed: this is how an\nauthoriser cancels a pending signature, and it keeps every signature single-use.\n`setAuthorisation` does revert on a no-op and does not consume a nonce.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S9",
+     "lines": [
+      188,
+      189
+     ],
+     "quote": "- Callers approve the **pool**, not `LendingCore`, for the underlying they pay in: collateral deposits, repayments and\na liquidator's repayments are all pulled by the pool from `msg.sender`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S10",
+     "lines": [
+      199,
+      199
+     ],
+     "quote": "- Accounts authorise only contracts they trust with their entire loan in that `LendingCore`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S11",
+     "lines": [
+      206,
+      206
+     ],
+     "quote": "- Self-liquidation is allowed: nothing stops `violator == msg.sender`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S12",
+     "lines": [
+      207,
+      208
+     ],
+     "quote": "- A liquidation repays before it seizes, so the liquidator must fund every repayment up front. Liquidators can fund it\nwith a flash loan from a pool.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S13",
+     "lines": [
+      209,
+      210
+     ],
+     "quote": "- Debt left on a loan with no collateral stays in its pools when bad debt socialisation is disabled. It keeps accruing\ninterest until someone repays it through `repay`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S14",
+     "lines": [
+      211,
+      211
+     ],
+     "quote": "- `setSocialiseBadDebt`, `setDeprecatePool` and `setAuthorisation` revert when the requested value is already set.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S15",
+     "lines": [
+      212,
+      212
+     ],
+     "quote": "- `setMetadata` only emits an event; nothing is stored.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S16",
+     "lines": [
+      213,
+      213
+     ],
+     "quote": "- Authorisation is not needed to `liquidate`, and there is no allow-list of liquidators unless a hook adds one.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S17",
+     "lines": [
+      217,
+      218
+     ],
+     "quote": "- Liquidation and write-off when the same `CollateralisableBorrowablePool` is both borrowed from and used as\ncollateral, especially with share price below one.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S18",
+     "lines": [
+      248,
+      248
+     ],
+     "quote": "| `BorrowablePool` | yes | yes | no | n/a | n/a |",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S19",
+     "lines": [
+      252,
+      252
+     ],
+     "quote": "Pools hold user funds but enforce no loan health; that is `LendingCore`'s job (see 2.1).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S20",
+     "lines": [
+      311,
+      312
+     ],
+     "quote": "- ERC-4626 entry points have no slippage or deadline parameters, as the standard defines them. Integrators that need\nprotection check the previews in the same transaction.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S21",
+     "lines": [
+      319,
+      320
+     ],
+     "quote": "- In a `CollateralisableBorrowablePool`, only shares deposited through `LendingCore.depositCollateral` back a loan.\nShares from a direct ERC-4626 `deposit` are ordinary supply. In a `BorrowablePool`, no position can back a loan.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S22",
+     "lines": [
+      321,
+      322
+     ],
+     "quote": "- Escrowed collateral shares are lent out like any other supply. A `CollateralisableBorrowablePool` collateral\nwithdrawal can therefore fail for lack of idle liquidity, but a seizure cannot.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S23",
+     "lines": [
+      323,
+      324
+     ],
+     "quote": "- A liquidator seizing from a `CollateralisableBorrowablePool` receives pool shares, which may not be redeemable at\nonce if the pool is fully utilised.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S24",
+     "lines": [
+      325,
+      327
+     ],
+     "quote": "- Underlying sent to a pool outside a pool operation is not counted in idle liquidity or the share price, and cannot\nbe borrowed. It can still be flash loaned, since `maxFlashLoan` reads the balance. Pool shares sent to the pool\nitself end up in the escrow balance without matching collateral tokens and are lost.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S25",
+     "lines": [
+      328,
+      329
+     ],
+     "quote": "- During a flash loan callback the pool's balance is lower than its idle liquidity, so an operation that pays out can\nfail on the transfer rather than on the pool's own checks.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S26",
+     "lines": [
+      330,
+      330
+     ],
+     "quote": "- Protected collateral in a `CollateralisablePool` can be flash loaned.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S27",
+     "lines": [
+      331,
+      332
+     ],
+     "quote": "- `maxDeposit`/`maxMint` reflect only the share caps, and `maxRedeem`/`maxWithdraw` only idle liquidity. None of them\naccount for hooks such as caps or pauses.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S28",
+     "lines": [
+      333,
+      335
+     ],
+     "quote": "- Pool shares are transferable, and `transfer`/`transferFrom` fire `POOL_TRANSFER` hooks. Seizures, which hand\nescrowed shares to the liquidator, and fee-share mints move shares without firing it. Collateral and debt tokens are\nnot transferable, and `approve` reverts on them.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S29",
+     "lines": [
+      341,
+      342
+     ],
+     "quote": "- The `CollateralisableBorrowablePool` escrow: whether the pool's own share balance always covers the outstanding\n`BorrowableCollateralToken` supply through deposits, withdrawals, seizures and write-offs.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S30",
+     "lines": [
+      343,
+      344
+     ],
+     "quote": "- Rounding direction in every conversion, and particularly in `seizeCollateral` and in `collateralOf` as the loan\nevaluator reads it.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S31",
+     "lines": [
+      354,
+      358
+     ],
+     "quote": "Each borrowable pool has one `MultiInterestDebtToken`. It records every account's debt, assigns each borrower to an\ninterest rate model (IRM), and compounds interest. It is a non-transferable ERC-20: `transfer`, `transferFrom` and\n`approve` revert, and only its pool can call `accrueInterest`, `updateBorrowRates`, `mint`, `burn` and `syncAccount`.\nIt reports interest and the part of it retained under the retention rate, but does not split fees or move assets; the\npool does both (see 2.2 and 2.5). Rates come from the IRMs (see 2.4).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S32",
+     "lines": [
+      410,
+      411
+     ],
+     "quote": "- IRMs and their modules must not call back into the pool. A nested pool operation would recompute rates, and the\nouter `updateBorrowRates` loop would then overwrite them with rates computed from the state read before it.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S33",
+     "lines": [
+      415,
+      416
+     ],
+     "quote": "- The per-second rate is truncated, so compounding slightly understates continuous accrual. `SECONDS_IN_YEAR` ignores\nleap years.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S34",
+     "lines": [
+      417,
+      418
+     ],
+     "quote": "- Because each balance rounds up individually, the sum of all accounts' `balanceOf` can exceed `totalSupply` by up to\none unit per borrower.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S35",
+     "lines": [
+      419,
+      421
+     ],
+     "quote": "- Moving an account between IRMs rounds the restated debt up, so a sync, or a partial repay that triggers one, can\nraise the account's debt by up to `ceil((newIndex - 1) / 1e18)` units, where `newIndex` is the new IRM's borrow\nindex.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S36",
+     "lines": [
+      422,
+      422
+     ],
+     "quote": "- A deprecated IRM keeps taking new debt from accounts already assigned to it when no active IRM applies to them.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S37",
+     "lines": [
+      423,
+      424
+     ],
+     "quote": "- Assignment is re-evaluated only when the account's debt changes or someone calls `syncAccount`. Between those\nmoments an account can sit on an IRM whose condition it no longer meets, or miss one it now qualifies for.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S38",
+     "lines": [
+      425,
+      426
+     ],
+     "quote": "- A borrow index overflows after about 13 years of compounding at 1,000%, and pool debt after about 9 years. Once it\noverflows, accrual reverts and blocks repayment, liquidation and write-off.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S39",
+     "lines": [
+      429,
+      429
+     ],
+     "quote": "- On an account's first borrow its conditions are read twice: once to assign the IRM, once in the follow-up sync.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S40",
+     "lines": [
+      460,
+      461
+     ],
+     "quote": "Each kind also accepts `EXTERNAL`: an operator-chosen contract implementing `IBorrowRateModule`,\n`IRetentionRateModule` or `IConditionModule`. IRMs do not accrue interest or hold funds.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S41",
+     "lines": [
+      465,
+      466
+     ],
+     "quote": "- `AdaptiveCurveBorrowRate` is adapted from Morpho's `AdaptiveCurveIrm` via Euler's `IRMAdaptiveCurve`, and uses\nMorpho's `ExpLib` (out of scope). As implemented:",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S42",
+     "lines": [
+      524,
+      525
+     ],
+     "quote": "- External modules are chosen by the operator and trusted. They must not revert, must not consume unbounded gas, and\nmust not call back into the pool.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S43",
+     "lines": [
+      529,
+      530
+     ],
+     "quote": "- `aprMin`/`aprMax` bound only the adapter's APR, before the spread, so a `YIELD_TRACKING` target can fall outside\nthem. With a negative spread it can exceed `aprMax`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S44",
+     "lines": [
+      531,
+      531
+     ],
+     "quote": "- An adapter value with `updatedAt` in the future is treated as fresh.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S45",
+     "lines": [
+      532,
+      533
+     ],
+     "quote": "- Switching an IRM away from an `AdaptiveCurveBorrowRate` and back later resumes from its old recorded state. The\nelapsed time is then applied at the old recorded utilisation.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S46",
+     "lines": [
+      534,
+      535
+     ],
+     "quote": "- A `TOKEN_BALANCE` condition reads the balance at one instant. Anyone who can move the balance (transfers, flash\nloans, repaying someone's debt) can change which IRM applies, as of the account's next sync.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S47",
+     "lines": [
+      536,
+      538
+     ],
+     "quote": "- An adapter or external module that reverts makes every pool operation that recomputes rates revert, and a reverting\ncondition module or token does the same to every account sync. Accrual uses the stored rates, so share transfers,\nflash loans and fee claims still work.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S48",
+     "lines": [
+      539,
+      539
+     ],
+     "quote": "- `isValid` runs only when parameters are set. An external module whose behaviour changes later is not rechecked.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S49",
+     "lines": [
+      543,
+      544
+     ],
+     "quote": "- `AdaptiveCurveBorrowRate` arithmetic: signed casts, `err` normalisation, overflow bounds and clamping, compared with\nthe reference.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S50",
+     "lines": [
+      595,
+      596
+     ],
+     "quote": "- The registry is trusted: pools use its configuration and recipient without further bounds checks, and a reverting\nregistry would block every pool operation that recomputes rates, as well as fee claims.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S51",
+     "lines": [
+      602,
+      602
+     ],
+     "quote": "- `totalSupply` exceeds the sum of `balanceOf` by the unclaimed fee shares.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S52",
+     "lines": [
+      603,
+      603
+     ],
+     "quote": "- `claimFeeShares` accrues interest but does not recompute rates.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S53",
+     "lines": [
+      604,
+      604
+     ],
+     "quote": "- Both fees are always claimed together, so a hook that blocks one blocks both.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S54",
+     "lines": [
+      605,
+      605
+     ],
+     "quote": "- Fee amounts round down, and fee shares round down again. The remainder stays with depositors.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S55",
+     "lines": [
+      606,
+      606
+     ],
+     "quote": "- A per-pool override can be set for any address. The registry does not check that it is a pool.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S56",
+     "lines": [
+      607,
+      608
+     ],
+     "quote": "- Nothing stops someone avoiding the Onlend fee, e.g. by cloning an implementation directly instead of through the\nfactories, and this is accepted.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S57",
+     "lines": [
+      652,
+      653
+     ],
+     "quote": "- Someone must call `IndexYieldAdapter.poke` often enough for the APR to stay within the borrow rate's `staleAfter`.\nThe keeper is expected to be the operator.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S58",
+     "lines": [
+      662,
+      662
+     ],
+     "quote": "- The APR can be negative if the source lost value. `YieldTrackingBorrowRate` treats a non-positive APR as `aprMin`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S59",
+     "lines": [
+      663,
+      664
+     ],
+     "quote": "- An `IndexYieldAdapter` APR is only as fresh as the last `poke`. A source that starts reverting stops new\ncheckpoints, but the recorded history stays readable until the borrow rate treats it as stale.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S60",
+     "lines": [
+      665,
+      665
+     ],
+     "quote": "- A spike in the index, such as a donation, is reported as yield until it leaves the window.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S61",
+     "lines": [
+      666,
+      666
+     ],
+     "quote": "- A feed that later changes its decimals or units is misreported until a new adapter replaces this one.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S62",
+     "lines": [
+      667,
+      668
+     ],
+     "quote": "- `FeedYieldAdapter` passes the feed's `updatedAt` through unchanged, so a feed that reports 0 for an incomplete round\nreads as no APR to `YieldTrackingBorrowRate`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S63",
+     "lines": [
+      672,
+      673
+     ],
+     "quote": "- The `IndexYieldAdapter` ring buffer and binary search: whether `apr(window)` always measures across at least\n`window` and never reads an overwritten or unrecorded slot.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S64",
+     "lines": [
+      710,
+      712
+     ],
+     "quote": "- **Configuration** (`FACTOR_CONFIG_ROLE`): `addPool` (once per pool), `updateCollateralFactor`,\n`updateBorrowFactor` and `updateMinHealthFactor`. A pool cannot be removed. All changes apply immediately to every\nloan.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S65",
+     "lines": [
+      713,
+      715
+     ],
+     "quote": "- **`NoCollateralLoanEvaluator`.** Stateless. Every loan is healthy and never liquidatable, with health\n`type(uint256).max`. It is meant for lending apps that require no collateral, paired with\n`DisabledLiquidationEngine` and a `WhitelistHookReceiver` restricting who may borrow. Borrowers are trusted to repay.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S66",
+     "lines": [
+      728,
+      729
+     ],
+     "quote": "- `FactorLoanEvaluator` prices every position of a loan, collateral included, even when it has no borrows. A\nreverting price therefore blocks withdrawals, borrows and liquidations for every loan holding that pool.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S67",
+     "lines": [
+      730,
+      730
+     ],
+     "quote": "- A zero price is accepted and values the position at zero.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S68",
+     "lines": [
+      731,
+      731
+     ],
+     "quote": "- A `collateralFactor` of zero is allowed. The pool's collateral then counts for nothing.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S69",
+     "lines": [
+      732,
+      733
+     ],
+     "quote": "- Lowering a collateral factor, raising a borrow factor or switching the oracle can make existing loans liquidatable\nat once.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S70",
+     "lines": [
+      734,
+      734
+     ],
+     "quote": "- Under `NoCollateralLoanEvaluator` no loan can ever be liquidated, so debt can only be cleared by repayment.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S71",
+     "lines": [
+      738,
+      740
+     ],
+     "quote": "- Whether `FactorLoanEvaluator` keeps the monotonicity `LendingCore` relies on in every reachable case, including a\n`CollateralisableBorrowablePool` used for both collateral and borrow, where `collateralOf` is a share conversion that\nrounds down.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S72",
+     "lines": [
+      741,
+      741
+     ],
+     "quote": "- Rounding in `getLoanHealth` near the `1e18` boundary and at `minHealthFactor`.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S73",
+     "lines": [
+      750,
+      752
+     ],
+     "quote": "`LendingCore.liquidate` checks that a loan is liquidatable, then asks the engine which collateral to seize and which\nborrows to repay (see 2.1). An engine only computes or validates those amounts. It moves no funds and changes no state.\n`ILiquidationEngine` requires every engine that permits liquidation to uphold three properties:",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S74",
+     "lines": [
+      754,
+      755
+     ],
+     "quote": "1. **Rounding favours the pool.** Every rounding runs against the liquidator, and no non-zero collateral is released\nagainst a repayment valued at zero.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S75",
+     "lines": [
+      816,
+      820
+     ],
+     "quote": "- The operator keeps the engine consistent with the evaluator: the same oracle, an evaluator whose health is 18dp with\nits solvency boundary at `1e18`, and every collateral added to both. Bonuses must be small enough that a loan at the\nsolvency boundary can be closed out without bad debt. For `FactorLoanEvaluator`, which values debt at par, that means\n`collateralFactor * (1 + maxBonus) < 1` for every collateral. Otherwise anyone can borrow to their limit and\nliquidate themselves at a profit once the loan tips over.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S76",
+     "lines": [
+      826,
+      827
+     ],
+     "quote": "- Target health is measured on the loan as the engine projects it, not as the pools settle it. The two can differ by\npool rounding when converting to shares.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S77",
+     "lines": [
+      828,
+      830
+     ],
+     "quote": "- A liquidation can lower health. Once a loan's collateral is worth less than `1 + bonus` times its debt, every\nliquidation does, and the target health rule no longer bounds it. Small liquidations can also lower health through\nrounding.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S78",
+     "lines": [
+      831,
+      832
+     ],
+     "quote": "- The liquidator can choose which collateral to seize and which to leave. By seizing every collateral but leaving some\nborrows, they also choose which pools carry a write-off.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S79",
+     "lines": [
+      833,
+      834
+     ],
+     "quote": "- With a low `minLeftoverValue`, liquidating what remains may be unprofitable, so nobody liquidates it and bad debt is\nnever socialised. A user can also open a loan small enough that it is never worth liquidating.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S80",
+     "lines": [
+      835,
+      836
+     ],
+     "quote": "- A violator can raise a liquidator's gas by spreading dust across many pools. For `FullLiquidationEngine` the dust is\nhanded to the liquidator.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S81",
+     "lines": [
+      837,
+      837
+     ],
+     "quote": "- `FullLiquidationEngine` gives a liquidator no incentive to close a loan already in bad debt.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S82",
+     "lines": [
+      838,
+      839
+     ],
+     "quote": "- A liquidator can repay a tiny amount of a loan with no collateral left, which triggers the write-off when\nsocialisation is enabled.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S83",
+     "lines": [
+      847,
+      848
+     ],
+     "quote": "- Interaction between the projected `loanAfter` and what the pools actually settle, especially for\n`CollateralisableBorrowablePool` seizures, which round shares up.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S84",
+     "lines": [
+      859,
+      863
+     ],
+     "quote": "Hooks let an operator add policy around user actions without changing the core contracts: pausing, whitelisting and\ncaps. `LendingCore` and every pool inherit `Hookable` and call a single hook receiver before and after each action\nwhose bit is enabled. Receivers can only revert. They cannot change amounts or state in the caller. The usual setup is\na per-pool `MultiHookReceiver` that fans out to the built-in receivers. Hooks are optional: with no receiver set,\nnothing fires.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S85",
+     "lines": [
+      901,
+      902
+     ],
+     "quote": "- The pause, whitelist and caps receivers are views anyone can call, since they change no state. They trust the\n`hookSource` they are given.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S86",
+     "lines": [
+      910,
+      911
+     ],
+     "quote": "- The operator grants `HOOK_CALLER_ROLE` on a `MultiHookReceiver` only to contracts that pass their own address as\n`hookSource`, and keeps receiver lists free of cycles and within gas limits. Nothing on-chain checks either.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S87",
+     "lines": [
+      912,
+      913
+     ],
+     "quote": "- A receiver configured by the operator is trusted. It runs mid-operation, before state is final in the `BEFORE`\nphase, and must not reenter the protocol.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S88",
+     "lines": [
+      917,
+      918
+     ],
+     "quote": "- Any receiver can block any action it is enabled for, including repayments and liquidations. Pausing can leave\nborrowers unable to avoid liquidation.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S89",
+     "lines": [
+      919,
+      919
+     ],
+     "quote": "- A collateral cap or supply cap can stop a borrower adding collateral to a loan that is being liquidated.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S90",
+     "lines": [
+      920,
+      920
+     ],
+     "quote": "- Caps can be set below current exposure. Actions that raise exposure then revert until it falls back under the cap.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S91",
+     "lines": [
+      921,
+      921
+     ],
+     "quote": "- `max*` ERC-4626 views ignore hooks, so `maxDeposit` can report room a cap will reject.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S92",
+     "lines": [
+      922,
+      922
+     ],
+     "quote": "- `UsdCapsHookReceiver` prices on every capped action, so a reverting price blocks those actions.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S93",
+     "lines": [
+      935,
+      939
+     ],
+     "quote": "The same contracts are deployed on EVM chains, L1 and L2, that support the Cancun hard fork or later. `LendingCore`'s\nreentrancy guard uses transient storage (EIP-1153), and the code is compiled with Solidity `0.8.34` and\n`evm_version = prague`, so it uses `PUSH0`, `MCOPY`, `TLOAD` and `TSTORE`. Chains without these opcodes are not\nsupported. Assume a public mempool, so transactions can be front-run, unless a finding depends on a specific chain's\nordering.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S94",
+     "lines": [
+      943,
+      947
+     ],
+     "quote": "Each pool holds one standard ERC-20 with 6 to 18 decimals, chosen by the operator who deploys the lending app.\nNon-standard tokens are not supported: fee-on-transfer, rebasing in either direction, ERC-777 or other transfer hooks,\ntokens whose behaviour can change through an upgrade, and decimals outside 6–18. Issuer blocklists, pausing and\nfreezing (e.g. USDC, USDT) are covered under Issuer freezing in 6.1. Native ETH is not supported directly; use WETH.\nUsers are expected to check an app's tokens before depositing.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S95",
+     "lines": [
+      951,
+      952
+     ],
+     "quote": "All external integrations below are treated as trusted to work correctly. The operator chooses them per lending app,\nexcept the yield sources, which Onlend chooses when deploying an adapter.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S96",
+     "lines": [
+      954,
+      957
+     ],
+     "quote": "- **Price feeds** (`AggregatorV3`-style, e.g. Chainlink, and L2 sequencer uptime feeds) are read through `NodeOracle`\nand `NodeManager` (out of scope) and used by `FactorLoanEvaluator`, `TargetHealthLiquidationEngine` and\n`UsdCapsHookReceiver` to value positions. In-scope consumers use the price as returned; freshness, staleness and L2\nsequencer checks are the job of the node graph (out of scope), configured by the operator.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S97",
+     "lines": [
+      958,
+      958
+     ],
+     "quote": "- **ERC-4626 vaults** are priced by share price through `VaultSharePriceNode` (out of scope).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S98",
+     "lines": [
+      962,
+      963
+     ],
+     "quote": "- **External modules** plugged in by the operator (`EXTERNAL` borrow rate, retention rate and condition modules, and\ncustom hook receivers) are trusted by the app that configures them. Their own code is out of scope.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S99",
+     "lines": [
+      971,
+      974
+     ],
+     "quote": "Anyone can deploy a lending app, but the operator who does so is **fully trusted**, and so is every role they hold or\ngrant. Findings that need an operator to misconfigure their own app or act against its users are invalid. Onlend is\nalso **fully trusted**. Every role below is managed by its contract's `DEFAULT_ADMIN_ROLE`, which only grants and\nrevokes roles.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S100",
+     "lines": [
+      992,
+      992
+     ],
+     "quote": "| `FactorLoanEvaluator`, `TargetHealthLiquidationEngine`, `UsdCapsHookReceiver` | `ORACLE_UPDATER_ROLE` | replace the oracle |",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S101",
+     "lines": [
+      994,
+      994
+     ],
+     "quote": "| `MultiHookReceiver` | `HOOK_CALLER_ROLE` | call `onHook`; held by the app's hookable contracts, trusted to pass their own address as `hookSource` |",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S102",
+     "lines": [
+      1004,
+      1004
+     ],
+     "quote": "| `FeedYieldAdapter`, `IndexYieldAdapter` | none | immutable once deployed |",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S103",
+     "lines": [
+      1010,
+      1012
+     ],
+     "quote": "**Upgrade authority: none.** Every app contract is an EIP-1167 clone of a fixed implementation, created through\nfactories that cannot be upgraded. `OnlendFeeRegistry` and the yield adapters are plain deployments. No contract can\nbe upgraded or migrated, and there is no rescue path for funds stuck by a bug.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S104",
+     "lines": [
+      1066,
+      1067
+     ],
+     "quote": "- `YieldTrackingBorrowRate` `staleAfter` matches how often the adapter is updated, with `aprMin`/`aprMax` and `spread`\nas intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S105",
+     "lines": [
+      1070,
+      1071
+     ],
+     "quote": "- The number of listed pools, supported IRMs and hook receivers is kept small enough for every operation to fit in a\nblock.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S106",
+     "lines": [
+      1075,
+      1077
+     ],
+     "quote": "- **Keepers** call `syncInterestRate`, `syncAccount`, `claimFeeShares` and `IndexYieldAdapter.poke`. All are\npermissionless. Running them is expected to be the operator's responsibility, and the protocol stays safe if they are\nlate: rates and assignments are only stale until the next pool operation or sync.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S107",
+     "lines": [
+      1078,
+      1079
+     ],
+     "quote": "- **Liquidators** are permissionless bots that size `TargetHealthLiquidationEngine` requests off-chain. The protocol\nassumes unhealthy loans are liquidated promptly while it is profitable to do so.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S108",
+     "lines": [
+      1080,
+      1081
+     ],
+     "quote": "- **Oracle maintenance**: the operator keeps each pool's price node configured and live in `NodeOracle` (out of\nscope).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S109",
+     "lines": [
+      1082,
+      1082
+     ],
+     "quote": "- **Pausing**: the holder of `PAUSE_CONFIG_ROLE` is expected to respond to incidents. There is no automatic pause.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S110",
+     "lines": [
+      1097,
+      1100
+     ],
+     "quote": "- **Non-standard tokens.** Only standard ERC-20s with 6–18 decimals are supported (see 3.2). Fee-on-transfer tokens,\nor any token where the amount received can differ from the transfer amount, make a pool book underlying it never\nreceived. Negatively rebasing tokens make it book underlying it no longer holds. Tokens that can be upgraded to\nchange their behaviour or state are treated the same way.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S111",
+     "lines": [
+      1101,
+      1103
+     ],
+     "quote": "- **Issuer freezing.** By design, Onlend does not handle a token issuer freezing, blocklisting or pausing an\naccount or token, including a pool. The resulting blocked withdrawals, repayments and liquidations, and any loss\nthey cause to borrowers, depositors or liquidators of any pool, including bad debt, are intended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S112",
+     "lines": [
+      1104,
+      1106
+     ],
+     "quote": "- **Custom modules.** Any module the operator plugs in that is not in scope (`EXTERNAL` borrow rate, retention rate and\ncondition modules, custom hook receivers, custom `IIRM`s, loan evaluators or liquidation engines) is trusted by the\napp that configures it. Findings that need such a module to be malicious or broken are invalid.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S113",
+     "lines": [
+      1107,
+      1108
+     ],
+     "quote": "- **Missing zero-address checks.** Any setter or initialiser missing a zero-address check is accepted. Configuration\nis trusted (see 4.1).",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S114",
+     "lines": [
+      1109,
+      1109
+     ],
+     "quote": "- **EIP-1153.** The network must support transient storage. `LendingCore` does not work without it.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S115",
+     "lines": [
+      1113,
+      1115
+     ],
+     "quote": "- **Configure before listing.** A pool must be configured in every module that values or acts on it (factors in\n`FactorLoanEvaluator`, bonuses in `TargetHealthLiquidationEngine`, a price in the oracle, caps, etc.) before\n`LendingCore.addPool`. Otherwise every loan touching it can revert.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S116",
+     "lines": [
+      1116,
+      1118
+     ],
+     "quote": "- **Listed pool unknown to a module.** A listed pool missing from a module such as `FactorLoanEvaluator` or\n`TargetHealthLiquidationEngine` makes that module revert, or, for the engine, makes the pool's collateral\nunseizable. This is the operator's responsibility.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S117",
+     "lines": [
+      1119,
+      1121
+     ],
+     "quote": "- **Unbounded growth.** Pool listing is permanent, and every listed pool adds external calls to every loan check.\nSupported IRMs (up to 64), hook receiver lists and price graphs likewise add gas to every operation that touches\nthem. Keeping them within block gas limits is the operator's responsibility.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S118",
+     "lines": [
+      1122,
+      1124
+     ],
+     "quote": "- **Incompatible modules.** Modules can be wired together incorrectly, e.g. a collateral token of the wrong kind for\nits pool, the same pool listed in several `LendingCore`s, or a pool listed in a `LendingCore` it is not bound to.\nAccepted.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S119",
+     "lines": [
+      1125,
+      1127
+     ],
+     "quote": "- **Permissioned callers.** Modules with a permissioned caller can be wired to the wrong one, e.g. `ComposedIRM` or\n`AdaptiveCurveBorrowRate` with the wrong `borrowRateCaller`, or `MultiHookReceiver` with the wrong\n`HOOK_CALLER_ROLE` members. Accepted.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S120",
+     "lines": [
+      1128,
+      1132
+     ],
+     "quote": "- **Engine and evaluator consistency.** The operator must pair a `LiquidationEngine` and `LoanEvaluator` with\ncompatible parameters. For `TargetHealthLiquidationEngine` with `FactorLoanEvaluator`: the same oracle, an evaluator\nwhose `getLoanHealth` has its solvency boundary at `1e18`, and, since debt is valued at par,\n`collateralFactor * (1 + maxBonus) < 1` for every collateral. An inconsistent pair can let anyone borrow to their\nlimit and liquidate themselves at a profit. Accepted as misconfiguration.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S121",
+     "lines": [
+      1133,
+      1134
+     ],
+     "quote": "- **Unintended values.** Setting values the code accepts but that do not make sense is accepted, e.g. a max APR of 0%\nor a spread of the wrong sign in `YieldTrackingBorrowRate`, or pausing the wrong bits in `PauseHookReceiver`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S122",
+     "lines": [
+      1135,
+      1136
+     ],
+     "quote": "- **Role mismanagement.** Granting roles to the wrong addresses, or revoking them and leaving the app unmanageable, is\naccepted.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S123",
+     "lines": [
+      1140,
+      1142
+     ],
+     "quote": "- **Health checked only after `withdrawCollateral` and `borrow`.** `depositCollateral` and `repay` are not checked and\nneed no authorisation from `onBehalfOf`. This relies on the evaluator never letting a deposit or repayment lower\nhealth, which `ILoanEvaluator` requires.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S124",
+     "lines": [
+      1143,
+      1145
+     ],
+     "quote": "- **Mid-operation views.** A view read during a liquidation, e.g. by a hook receiver or a token callback, sees a\npartly liquidated loan: some borrows repaid, some collateral seized. `LendingCore` exposes no view of its\nreentrancy lock, so a reader cannot tell.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S125",
+     "lines": [
+      1146,
+      1147
+     ],
+     "quote": "- **Gas griefing with dust.** A violator can raise the gas needed to liquidate them by spreading dust positions across\nmany pools.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S126",
+     "lines": [
+      1148,
+      1151
+     ],
+     "quote": "- **Third-party `repay(max)` can be front-run.** `repay(pool, type(uint256).max, onBehalfOf)` needs no authorisation\nand resolves the amount against the debt at execution. A borrower who sees a third party's \"repay all\" can borrow\nmore first, and the third party pays for the new debt too, up to the borrower's borrowing room and the third party's\napproval. Third parties are expected to repay an exact amount.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S127",
+     "lines": [
+      1152,
+      1154
+     ],
+     "quote": "- **Write-off only with no collateral.** Bad debt is written off only once a liquidation leaves the loan with no\ncollateral in any listed pool. Until then the debt stays, and the user can act before a pending write-off, e.g. by\nrepaying or adding collateral.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S128",
+     "lines": [
+      1155,
+      1158
+     ],
+     "quote": "- **`CollateralisableBorrowablePool` residue skips write-off.** When a liquidation repays debt in the same\n`CollateralisableBorrowablePool` it seizes from, the repayment can move the share price by rounding. Seizing the\nwhole position can then leave a residue of shares worth at least one unit. Any residue means the loan still holds\ncollateral, so the write-off is skipped.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S129",
+     "lines": [
+      1159,
+      1161
+     ],
+     "quote": "- **Write-off devalues seized shares.** For a loan that borrows from and posts collateral in the same\n`CollateralisableBorrowablePool`, a write-off in that liquidation lowers the share price of the pool shares the\nliquidator has just seized.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S130",
+     "lines": [
+      1162,
+      1163
+     ],
+     "quote": "- **Immediate write-off.** A write-off lowers the share price at once, for every holder, which may cascade, e.g. into\nmore liquidations of loans using that pool's shares as collateral.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S131",
+     "lines": [
+      1164,
+      1165
+     ],
+     "quote": "- **Socialisation disabled.** With bad debt socialisation off, the debt stays in the pool, keeps accruing interest\nand inflates the share price until someone repays it. If no one does, the last depositors to redeem bear the loss.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S132",
+     "lines": [
+      1166,
+      1168
+     ],
+     "quote": "- **`Authorisable` nonces.** `setAuthorisationWithSig` does not revert when the authorisation is already set, so it\ncan consume a nonce as a no-op. `setAuthorisation` does not consume nonces, so a pending signature can still be\nsubmitted afterwards and override the direct change.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S133",
+     "lines": [
+      1172,
+      1173
+     ],
+     "quote": "- **Donations are lost.** Underlying sent to a pool outside a pool operation, including accrual from positively\nrebasing tokens such as stETH, is not counted in idle liquidity or the share price and cannot be recovered.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S134",
+     "lines": [
+      1174,
+      1176
+     ],
+     "quote": "- **`max*` views ignore hooks.** `maxDeposit`, `maxMint`, `maxWithdraw` and `maxRedeem` reflect only the share caps\nand idle liquidity, not hooks. For example, `maxDeposit` reports room a `CapsHookReceiver` will reject. This is a\ndeviation from ERC-4626.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S135",
+     "lines": [
+      1177,
+      1178
+     ],
+     "quote": "- **`CollateralisableBorrowablePool` seizures pay pool shares.** A liquidator receives pool shares, not underlying,\nand may not be able to redeem them at once.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S136",
+     "lines": [
+      1179,
+      1181
+     ],
+     "quote": "- **Share price below one.** Once the share price falls below one, the virtual shares claim less than the virtual\nassets backing them, so the real shares collectively claim more than the pool holds, by less than `1e6` units. The\nlast holders to exit are left with shares they cannot redeem.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S137",
+     "lines": [
+      1182,
+      1184
+     ],
+     "quote": "- **Repeated wipe-outs stop deposits.** After a write-off drives the share price near zero, new deposits mint many\nshares. Repeated wipe-outs, or in some cases one, push `totalSupply` to `MAX_DEPOSIT_SHARES`, after which the pool\naccepts no more deposits.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S138",
+     "lines": [
+      1185,
+      1185
+     ],
+     "quote": "- **Fixed virtual offset.** `ShareMath` adds `1e6` virtual assets and shares whatever the token's decimals and value.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S139",
+     "lines": [
+      1186,
+      1187
+     ],
+     "quote": "- **Flash loan callback.** During a flash loan's callback the pool's balance is below its idle liquidity, so an\noperation that pays out can fail on the transfer.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S140",
+     "lines": [
+      1188,
+      1189
+     ],
+     "quote": "- **Protected collateral can be flash loaned.** A `CollateralisablePool`'s collateral is lent through `flashLoan`\nwhile flash loans are enabled.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S141",
+     "lines": [
+      1190,
+      1191
+     ],
+     "quote": "- **Escrowed collateral is lent out.** A `CollateralisableBorrowablePool`'s collateral is held as pool shares and lent\nout like any other supply, so a collateral withdrawal can fail for lack of idle liquidity. Seizures are unaffected.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S142",
+     "lines": [
+      1195,
+      1196
+     ],
+     "quote": "- **Overflow after years at high rates.** A borrow index overflows after about 13 years at 1,000%, and pool debt\nafter about 9 years. Accrual then reverts, blocking repayment, liquidation and write-off.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S143",
+     "lines": [
+      1197,
+      1198
+     ],
+     "quote": "- **Rounding.** The per-second rate is truncated, so compounding slightly understates continuous accrual. Debt read\nback can exceed the amount borrowed by up to `ceil((borrowIndex - 1) / 1e18)` units.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S144",
+     "lines": [
+      1199,
+      1199
+     ],
+     "quote": "- **Leap years.** `SECONDS_IN_YEAR` is 365 days.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S145",
+     "lines": [
+      1200,
+      1201
+     ],
+     "quote": "- **Deprecated IRM keeps taking debt.** An account already assigned to a deprecated IRM keeps borrowing on it while no\nactive IRM applies to it.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S146",
+     "lines": [
+      1202,
+      1204
+     ],
+     "quote": "- **IRM migration rounding.** A sync, or a partial repay that triggers one, restates the account's debt against the\nnew IRM's index rounding up, so it can raise the debt slightly. A repayment smaller than one scaled unit burns\nnothing.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S147",
+     "lines": [
+      1205,
+      1206
+     ],
+     "quote": "- **Sum of balances exceeds total debt.** Each account's `balanceOf` rounds up on its own, so the sum of all\nborrowers' balances can exceed the debt token's `totalSupply` by up to one unit per borrower.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S148",
+     "lines": [
+      1207,
+      1208
+     ],
+     "quote": "- **Lazy IRM assignment.** An account's IRM is re-evaluated only when its debt changes or someone calls `syncAccount`.\nUntil then it can stay on an IRM whose condition it no longer meets, or miss one it now qualifies for.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S149",
+     "lines": [
+      1212,
+      1214
+     ],
+     "quote": "- **Failing modules block operations.** An external contract that reverts or consumes too much gas blocks every pool\noperation, since rates are recomputed on each. Examples: an `EXTERNAL` borrow rate, retention rate or condition\nmodule, an `IYieldAdapter`, or a `TOKEN_BALANCE` token.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S150",
+     "lines": [
+      1215,
+      1216
+     ],
+     "quote": "- **Reentrant rate modules.** A malicious external rate module can re-enter the pool during `updateBorrowRates` and\nleave stored rates stale.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S151",
+     "lines": [
+      1217,
+      1218
+     ],
+     "quote": "- **Uncapped custom IRMs.** A custom `IIRM` added directly to a debt token, rather than a `ComposedIRM`, is not capped\nby `CappedIRM` and can return any rate.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S152",
+     "lines": [
+      1219,
+      1219
+     ],
+     "quote": "- **Rates above 100%.** Borrow rates up to 1,000% APR are valid.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S153",
+     "lines": [
+      1220,
+      1226
+     ],
+     "quote": "- **AdaptiveCurve adaptation.** By design, the target rate adapts only when the rate is updated, over the whole\nperiod since the last update, at the utilisation recorded then, ignoring any rise from interest accrued since, and\nwith the parameters passed on the current update. It is clamped to the current `targetRateMin`/`targetRateMax`,\nuses `ExpLib`'s approximate exponential, starts adapting only once the pool has debt, and the curve arithmetic\ntruncates toward zero. The rate returned is the rate at the update, not an average over the elapsed period, and is\ncharged from that update until the next. Any resulting over- or under-charging of borrowers and depositors is\nintended.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S154",
+     "lines": [
+      1227,
+      1229
+     ],
+     "quote": "- **AdaptiveCurve with thin liquidity.** While a pool has little liquidity, e.g. just after launch, small deposits or\nborrows can hold utilisation away from the optimum and drive the target rate to `targetRateMin` or\n`targetRateMax`. There is no bootstrap period before adaptation starts.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S155",
+     "lines": [
+      1230,
+      1231
+     ],
+     "quote": "- **Stale state on re-adding a stateful module.** Re-adding a module that keeps state, e.g. switching an IRM back to\nan `AdaptiveCurveBorrowRate` with an old `lastUpdate`, resumes from that state.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S156",
+     "lines": [
+      1232,
+      1233
+     ],
+     "quote": "- **`YieldTrackingBorrowRate` bounds.** `aprMin` and `aprMax` bound only the adapter's APR. The spread can put the\nborrow rate outside them.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S157",
+     "lines": [
+      1234,
+      1235
+     ],
+     "quote": "- **`TokenBalanceCondition` reads one instant.** An account's balance can be moved, e.g. with a flash loan, to change\nwhich IRM applies at its next sync.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S158",
+     "lines": [
+      1236,
+      1237
+     ],
+     "quote": "- **`TokenBalanceCondition` on debt.** When the condition reads the pool's debt token, anyone can repay part of a\nborrower's debt, and sync it if needed, to move it out of a debt-balance discount tier.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S159",
+     "lines": [
+      1241,
+      1242
+     ],
+     "quote": "- **Registry trusted.** `OnlendFeeRegistry` is trusted. Its configuration and recipient are used without bounds\nchecks.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S160",
+     "lines": [
+      1243,
+      1244
+     ],
+     "quote": "- **Fee avoidance.** Avoiding Onlend's fee, e.g. by cloning an implementation directly instead of through the\nfactories, is accepted.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S161",
+     "lines": [
+      1245,
+      1246
+     ],
+     "quote": "- **Fee rounding.** Fee amounts and fee shares round down. The remainder stays with depositors and is lost to the fee\nrecipients.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S162",
+     "lines": [
+      1247,
+      1247
+     ],
+     "quote": "- **Forfeited fee shares.** Fee shares that would push the supply past `MAX_TOTAL_SHARES` are forfeited to depositors.",
+     "dimensions": {
+      "true_finding": {
+       "level": "decisive",
+       "fails": []
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S163",
+     "lines": [
+      1248,
+      1248
+     ],
+     "quote": "- **Retention plus fixed fee above 100%.** The shortfall comes out of the operator's cut.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S164",
+     "lines": [
+      1249,
+      1249
+     ],
+     "quote": "- **Claim does not recompute rates.** `claimFeeShares` accrues interest but does not update rates.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S165",
+     "lines": [
+      1250,
+      1250
+     ],
+     "quote": "- **Coupled claims.** Both fees are claimed together, so a hook that blocks the operator's claim also blocks Onlend's.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S166",
+     "lines": [
+      1254,
+      1256
+     ],
+     "quote": "- **`FeedYieldAdapter` trusts its publisher.** The APR is whatever the publisher last wrote. Units and decimals are\nfixed at deployment, so a feed that later changes its decimals or units is misreported until a new adapter replaces\nit.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S167",
+     "lines": [
+      1257,
+      1259
+     ],
+     "quote": "- **`IndexYieldAdapter` limitations.** Spikes such as donations are reported as yield until they leave the window.\nSources with read-only reentrancy can be read in an inconsistent state. The index call must return enough precision\nfor growth over one `MIN_SPACING` to register. The APR is only as fresh as the last `poke`.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S168",
+     "lines": [
+      1260,
+      1260
+     ],
+     "quote": "- **Short windows.** If an operator chooses a window too short for the source, the APR can be manipulated within it.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S169",
+     "lines": [
+      1264,
+      1265
+     ],
+     "quote": "- **Every position needs a price.** `FactorLoanEvaluator` and `TargetHealthLiquidationEngine` price every position of\na loan, so a reverting price blocks borrows, withdrawals and liquidations of every loan holding that pool.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S170",
+     "lines": [
+      1266,
+      1268
+     ],
+     "quote": "- **Failing prices block operations.** An oracle price that reverts or consumes too much gas blocks the operations\nthat need it, whether because of an external contract or a parameter, e.g. `StalenessCircuitBreakerNode` with\n`tolerance` 0. A failing fallback price can make the whole price graph revert.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S171",
+     "lines": [
+      1269,
+      1269
+     ],
+     "quote": "- **Zero price.** A zero price is accepted and values the position at zero.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S172",
+     "lines": [
+      1270,
+      1271
+     ],
+     "quote": "- **Price format.** `OracleConsumer` assumes a price of one whole unit at 18dp, with `assetDecimals` set correctly.\n`NodeOracle` accepts asset decimals that do not match the pool's asset.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S173",
+     "lines": [
+      1272,
+      1272
+     ],
+     "quote": "- **`VaultSharePriceNode`.** Using it only for suitable tokens is the operator's responsibility.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S174",
+     "lines": [
+      1273,
+      1274
+     ],
+     "quote": "- **Different oracles per consumer.** Each `OracleConsumer` can have its own oracle, e.g. `LoanEvaluator` and\n`LiquidationEngine`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S175",
+     "lines": [
+      1275,
+      1276
+     ],
+     "quote": "- **Same token, different pools.** The same token can be listed in several pools, e.g. a `CollateralisablePool` and a\n`CollateralisableBorrowablePool`, each with a different price.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S176",
+     "lines": [
+      1280,
+      1282
+     ],
+     "quote": "- **Liquidations can lower health.** `TargetHealthLiquidationEngine` accepts liquidations that leave a loan less\nhealthy, e.g. once its collateral is worth less than `1 + bonus` times its debt. Small liquidations can also lower\nhealth through rounding.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S177",
+     "lines": [
+      1283,
+      1284
+     ],
+     "quote": "- **Unprofitable leftovers.** With zero or low `minLeftoverValue`, liquidating a loan's remainder may be\nunprofitable, so no one liquidates it and its bad debt is never socialised.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S178",
+     "lines": [
+      1287,
+      1287
+     ],
+     "quote": "- **Dust loans.** A user can open a loan directly that is too small ever to be worth liquidating.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S179",
+     "lines": [
+      1288,
+      1289
+     ],
+     "quote": "- **No incentive on bad debt in `FullLiquidationEngine`.** For a loan already in bad debt, the liquidator would repay\nmore than they receive, so nobody closes it.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S180",
+     "lines": [
+      1290,
+      1291
+     ],
+     "quote": "- **Liquidator chooses where write-offs land.** In `TargetHealthLiquidationEngine`, by choosing which collaterals to\nseize and which borrows to leave, the liquidator can decide which pools carry a socialised write-off.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S181",
+     "lines": [
+      1295,
+      1296
+     ],
+     "quote": "- **Reverting hooks block operations.** A hook receiver that reverts blocks the action it is enabled for, whether\nintentionally or through misconfiguration, e.g. a `PauseHookReceiver` enabled on an `AFTER` hook.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S182",
+     "lines": [
+      1297,
+      1298
+     ],
+     "quote": "- **Bitmap coverage.** Hooks only fire for actions enabled in the pool's bitmap. A supply cap hooked on\n`POOL_DEPOSIT` but not `POOL_MINT` can be exceeded by minting.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S183",
+     "lines": [
+      1299,
+      1299
+     ],
+     "quote": "- **`MultiHookReceiver` limits.** No cap on receiver count or gas, no duplicate check and no cycle detection.",
+     "dimensions": {
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S184",
+     "lines": [
+      1300,
+      1300
+     ],
+     "quote": "- **`HOOK_CALLER_ROLE` is trusted** to pass the correct `hookSource`.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    },
+    {
+     "id": "S185",
+     "lines": [
+      1301,
+      1301
+     ],
+     "quote": "- **Pausing and liquidations.** Pausing actions can leave borrowers unable, or less able, to avoid liquidation.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S186",
+     "lines": [
+      1302,
+      1303
+     ],
+     "quote": "- **Caps block collateral top-ups.** `CapsHookReceiver` can stop a user adding collateral while liquidations stay\nopen.",
+     "dimensions": {
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S187",
+     "lines": [
+      1304,
+      1304
+     ],
+     "quote": "- **Caps below exposure.** A cap can be set below current exposure. Actions that raise exposure then revert.",
+     "dimensions": {
+      "true_finding": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S188",
+     "lines": [
+      1305,
+      1306
+     ],
+     "quote": "- **Whitelist scope.** `WhitelistHookReceiver` only checks the party taking on a position. Funds leaving a pool are\nnot checked.",
+     "dimensions": {
+      "scope": {
+       "level": "decisive",
+       "fails": []
+      },
+      "known": {
+       "level": "decisive",
+       "fails": []
+      }
+     }
+    },
+    {
+     "id": "S189",
+     "lines": [
+      1342,
+      1344
+     ],
+     "quote": "**Integer overflow:** Solidity ≥0.8 checked arithmetic everywhere in scope. The only `unchecked` blocks are in\n`ExpLib` (out of scope), and the only inline assembly in scope is `LoanPositionLib.truncate`, which only shrinks an\narray's length.",
+     "dimensions": {
+      "scope": {
+       "level": "leans_accepted",
+       "fails": [
+        2
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

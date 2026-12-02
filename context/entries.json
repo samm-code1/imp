@@ -1,0 +1,600 @@
+[
+  {
+    "id": "scope-manifest",
+    "path": "context/scope.json",
+    "dimensions": [
+      "scope"
+    ],
+    "description": "Pinned repository identity, revision and file list.",
+    "written_for_engagement": true,
+    "level": "engagement",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/scope.json",
+        "location": "codebases[0], mode and version"
+      }
+    ]
+  },
+  {
+    "id": "onlend-audit-docs",
+    "path": "context/Onlend_Context_File_final.md",
+    "dimensions": [
+      "tf",
+      "scope",
+      "known"
+    ],
+    "description": "Onlend protocol overview, component mechanics, environment, roles, parameters, disclosures and build setup.",
+    "written_for_engagement": true,
+    "level": "engagement",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/Onlend_Context_File_final.md",
+        "location": "Opening notice and §§1–7"
+      }
+    ]
+  },
+  {
+    "id": "engagement-statements",
+    "path": "context/statements.json",
+    "dimensions": [
+      "tf",
+      "scope",
+      "known"
+    ],
+    "description": "Supplied statement quotations, source lines, identifiers and per-dimension assessments.",
+    "written_for_engagement": true,
+    "level": "engagement",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/statements.json",
+        "location": "files[0].statements, S1–S189"
+      }
+    ]
+  },
+  {
+    "id": "sherlock-judging-guidelines",
+    "path": "context/judging-guidelines.md",
+    "dimensions": [
+      "tf",
+      "scope",
+      "known",
+      "severity"
+    ],
+    "description": "Selected Sherlock judging guidelines, duplication standards, mechanics, participant advice and glossary.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/judging-guidelines.md",
+        "location": "§§1–6"
+      }
+    ]
+  },
+  {
+    "id": "onlend-scope-rule",
+    "path": "context/scope-rules/Onlend__onlend-contracts.md",
+    "dimensions": [
+      "scope"
+    ],
+    "description": "Sherlock file-list scope rule for Onlend/onlend-contracts.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/scope-rules/Onlend__onlend-contracts.md",
+        "location": "Scope of a file list, complete paragraph"
+      }
+    ]
+  },
+  {
+    "id": "severity-set",
+    "path": "context/severity-set.json",
+    "dimensions": [
+      "severity"
+    ],
+    "description": "Complete ordered severity identifiers, display names and definitions selected for the engagement.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/severity-set.json",
+        "location": "Complete array, Critical through Info"
+      }
+    ]
+  },
+  {
+    "id": "readable-severities",
+    "path": "context/severities.md",
+    "dimensions": [
+      "severity"
+    ],
+    "description": "Supplied readable severity definitions, identifiers, abbreviations and payout weights.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/severities.md",
+        "location": "Critical, High, Medium, Low and Info sections"
+      }
+    ]
+  },
+  {
+    "id": "finding-report-standard",
+    "path": "context/finding-report-standard.md",
+    "dimensions": [],
+    "description": "Platform guidance for the fields of a finding report.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/finding-report-standard.md",
+        "location": "Rules for all fields and Field guidance"
+      }
+    ]
+  },
+  {
+    "id": "deduplication-guidelines",
+    "path": "context/deduplication-guidelines.md",
+    "dimensions": [],
+    "description": "Source-referenced view of the selected Sherlock duplication guidelines.",
+    "written_for_engagement": false,
+    "level": "platform",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "context/judging-guidelines.md",
+        "location": "§4 Duplication guidelines, §3.3 Known, §3.4–3.5 Severity and DeFi, and §6 Glossary"
+      },
+      {
+        "path": "context/severity-set.json",
+        "location": "Complete severity definitions"
+      }
+    ]
+  },
+  {
+    "id": "repository-readme",
+    "path": "Onlend__onlend-contracts/README.md",
+    "dimensions": [],
+    "description": "Repository overview, architecture, deployment, interface links, structure and getting-started commands.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/README.md",
+        "location": "Overview, Architecture, Documentation, Repository structure and Getting started"
+      }
+    ]
+  },
+  {
+    "id": "dependency-audit-index",
+    "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/README.md",
+    "dimensions": [],
+    "description": "OpenZeppelin index of audit and formal verification dates, versions, commits and report links.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/README.md",
+        "location": "Audits and Formal Verification tables"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/README.md",
+        "location": "Audits and Formal Verification tables"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/README.md",
+        "location": "Audits and Formal Verification tables"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-01",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2018-10.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Open Zeppelin v2.0 Security Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2018-10.pdf",
+        "location": "PDF pages 1–34"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2018-10.pdf",
+        "location": "PDF pages 1–34"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2018-10.pdf",
+        "location": "PDF pages 1–34"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-02",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Checkpoints Library Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-Checkpoints.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-Checkpoints.pdf",
+        "location": "PDF pages 1–9"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-03",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin ERC4626 Tokenized Vault Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+        "location": "PDF pages 1–14"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2022-10-ERC4626.pdf",
+        "location": "PDF pages 1–14"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2022-10-ERC4626.pdf",
+        "location": "PDF pages 1–14"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-04",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Contracts 4.9 Release Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+        "location": "PDF pages 1–25"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-05-v4.9.pdf",
+        "location": "PDF pages 1–25"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-05-v4.9.pdf",
+        "location": "PDF pages 1–25"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-05",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Contracts 5.0 Release report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+        "location": "PDF pages 1–80"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2023-10-v5.0.pdf",
+        "location": "PDF pages 1–80"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2023-10-v5.0.pdf",
+        "location": "PDF pages 1–80"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-06",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts Release v5.1 Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2024-10-v5.1.pdf",
+        "location": "PDF pages 1–38"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2024-10-v5.1.pdf",
+        "location": "PDF pages 1–38"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2024-10-v5.1.pdf",
+        "location": "PDF pages 1–38"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-07",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2024-12-v5.2.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts Release v5.2 Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2024-12-v5.2.pdf",
+        "location": "PDF pages 1–22"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2024-12-v5.2.pdf",
+        "location": "PDF pages 1–22"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2024-12-v5.2.pdf",
+        "location": "PDF pages 1–22"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-08",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-04-v5.3.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts Release v5.3 Diff Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-04-v5.3.pdf",
+        "location": "PDF pages 1–12"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2025-04-v5.3.pdf",
+        "location": "PDF pages 1–12"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2025-04-v5.3.pdf",
+        "location": "PDF pages 1–12"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-09",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-07-v5.4.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts Release v5.4 Diff Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-07-v5.4.pdf",
+        "location": "PDF pages 1–27"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2025-07-v5.4.pdf",
+        "location": "PDF pages 1–27"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2025-07-v5.4.pdf",
+        "location": "PDF pages 1–27"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-10",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-10-v5.5.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.5 Diff Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-10-v5.5.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2025-10-v5.5.pdf",
+        "location": "PDF pages 1–9"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2025-10-v5.5.pdf",
+        "location": "PDF pages 1–9"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-11",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-11-RLP.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OIF Broadcaster Audit (including RLP) report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2025-11-RLP.pdf",
+        "location": "PDF pages 1–19"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2025-11-RLP.pdf",
+        "location": "PDF pages 1–19"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2025-11-RLP.pdf",
+        "location": "PDF pages 1–19"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-12",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2026-02-v5.6.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "OpenZeppelin Contracts v5.6 Audit report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2026-02-v5.6.pdf",
+        "location": "PDF pages 1–28"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2026-02-v5.6.pdf",
+        "location": "PDF pages 1–28"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2026-02-v5.6.pdf",
+        "location": "PDF pages 1–28"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-13",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/fv/reports/2021-10.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Formal Verification Report for OpenZeppelin Governance Contracts (2021) report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/fv/reports/2021-10.pdf",
+        "location": "PDF pages 1–11"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/fv/reports/2021-10.pdf",
+        "location": "PDF pages 1–11"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/fv/reports/2021-10.pdf",
+        "location": "PDF pages 1–11"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-14",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/fv/reports/2022-03.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Formal Verification of OpenZeppelin (March–April 2022) report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/fv/reports/2022-03.pdf",
+        "location": "PDF pages 1–35"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/fv/reports/2022-03.pdf",
+        "location": "PDF pages 1–35"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/fv/reports/2022-03.pdf",
+        "location": "PDF pages 1–35"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-15",
+    "path": "context/derived/Onlend__onlend-contracts/lib/openzeppelin-contracts/fv/reports/2022-05.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "Formal Verification of OpenZeppelin (May–June 2022) report bundled with the OpenZeppelin dependencies.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/fv/reports/2022-05.pdf",
+        "location": "PDF pages 1–13"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/fv/reports/2022-05.pdf",
+        "location": "PDF pages 1–13"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/fv/reports/2022-05.pdf",
+        "location": "PDF pages 1–13"
+      }
+    ]
+  },
+  {
+    "id": "dependency-report-2017-03",
+    "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2017-03.md",
+    "dimensions": [
+      "known"
+    ],
+    "description": "March 2017 New Alchemy audit report for OpenZeppelin Contracts.",
+    "written_for_engagement": false,
+    "level": "repo",
+    "visibility": "participants",
+    "sources": [
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts/audits/2017-03.md",
+        "location": "Complete report: Introduction, Critical Issues, Moderate to Minor Issues and Line by Line Comments"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/audits/2017-03.md",
+        "location": "Complete report: Introduction, Critical Issues, Moderate to Minor Issues and Line by Line Comments"
+      },
+      {
+        "path": "Onlend__onlend-contracts/lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/audits/2017-03.md",
+        "location": "Complete report: Introduction, Critical Issues, Moderate to Minor Issues and Line by Line Comments"
+      }
+    ]
+  }
+]
